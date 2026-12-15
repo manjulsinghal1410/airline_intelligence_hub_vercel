@@ -38,8 +38,9 @@
   <rect width="1600" height="560" fill="url(#stars)"/>
   <rect width="1600" height="900" fill="url(#sun)"/>
 
-  <!-- Earth curve with a lit rim -->
-  <path d="M-200 900 Q800 470 1800 900 Z" fill="url(#earth)"/>
+  <!-- Earth curve with a lit rim; raised so it shows in the 340px hero band -->
+  <g transform="translate(0 -150)">
+  <path d="M-200 900 Q800 470 1800 900 L1800 1100 L-200 1100 Z" fill="url(#earth)"/>
   <path d="M-200 900 Q800 470 1800 900" fill="none" stroke="url(#rim)" stroke-width="3"/>
 
   <!-- Route network: great-circle arcs from the UK bases to Europe -->
@@ -63,9 +64,11 @@
     <circle cx="520" cy="700" r="14"/><circle cx="780" cy="640" r="10"/><circle cx="1060" cy="680" r="10"/>
   </g>
 
+  </g>
+
   <!-- Aircraft with contrail, climbing out to the right -->
-  <path d="M260 360 Q760 300 1150 228" fill="none" stroke="url(#trail)" stroke-width="5" stroke-linecap="round"/>
-  <g transform="translate(1188 220) rotate(-11) scale(1.25)" fill="#FFFFFF">
+  <path d="M200 470 Q740 410 1150 338" fill="none" stroke="url(#trail)" stroke-width="5" stroke-linecap="round"/>
+  <g transform="translate(1188 330) rotate(-11) scale(1.25)" fill="#FFFFFF">
     <path d="M-46 0 Q-40 -5 -20 -5 L34 -5 Q46 -5 52 0 Q46 5 34 5 L-20 5 Q-40 5 -46 0 Z"/>
     <path d="M2 -4 L-16 -40 L-6 -40 L22 -4 Z"/>
     <path d="M2 4 L-16 40 L-6 40 L22 4 Z"/>
