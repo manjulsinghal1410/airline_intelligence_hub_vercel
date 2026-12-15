@@ -89,7 +89,7 @@ export async function executeStatement(req: StatementRequest, failKey?: string |
   try {
     const { text, values } = bindParams(req.statement, req.parameters);
     const db = await getDb();
-    const res = await db.query<Record<string, unknown>>(text, values, { rowMode: "object" });
+    const res = await db.query<Record<string, unknown>>(text, values);
     const columns = res.fields.map((f, i) => ({ name: f.name, type_name: pgTypeToDatabricks(f.dataTypeID), position: i }));
     const data_array = res.rows.map((r) => columns.map((c) => toCell(r[c.name])));
     return {
