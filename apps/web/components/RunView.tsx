@@ -69,7 +69,7 @@ export function RunView({ runId }: { runId: string }) {
           ))}
         </ul>
         {!done && runStatus === "failed" && <div className="callout s-critical" style={{ marginTop: 12 }}>Run failed after exhausting step retries. Nothing was written. See the run in the Vercel Workflows dashboard.</div>}
-        {done && <div className="callout" style={{ marginTop: 12 }}>{done.outcome === "written" ? <>Plan written to Databricks. <a href="/">See it on the cockpit →</a></> : "Plan rejected. Nothing was written."}</div>}
+        {done && <div className="callout" style={{ marginTop: 12 }}>{done.outcome === "written" ? <>Plan written to Databricks. <a href="/">See it on Home →</a></> : "Plan rejected. Nothing was written."}</div>}
       </section>
       <section className="grid" style={{ alignContent: "start" }}>
         {plan && <PlanCard plan={plan.plan} model={plan.model} costUsd={plan.costUsd} />}

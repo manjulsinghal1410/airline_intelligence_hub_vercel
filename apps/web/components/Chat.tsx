@@ -1,7 +1,8 @@
 "use client";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { MODELS, DEFAULT_MODEL } from "@/lib/models";
 import type { TurnMetadata } from "@/lib/run-metrics";
 
@@ -44,6 +45,8 @@ function Trace({ m }: { m?: TurnMetadata }) {
 export function Chat() {
   const [model, setModel] = useState<string>(DEFAULT_MODEL);
   const [input, setInput] = useState("");
+  const q = useSearchParams().get("q");
+  const sentQ = useRef<string | null>(null);
   const { messages, sendMessage, status, error, stop } = useChat<Msg>({ transport: new DefaultChatTransport({ api: "/api/chat" }) });
   const busy = status === "submitted" || status === "streaming";
   const send = (text: string) => {
@@ -51,47 +54,57 @@ export function Chat() {
     sendMessage({ text }, { body: { model } });
     setInput("");
   };
+  // A question handed over from the bottom bar or an app card's "Try asking" pill.
+  useEffect(() => {
+    if (q && sentQ.current !== q) { sentQ.current = q; send(q); }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [q]);
 
   return (
     <div className="grid g2" style={{ gridTemplateColumns: "1fr 320px" }}>
-      <div className="chat">
-        {messages.length === 0 && <p className="muted">Ask about flights, fleet, crew, disruptions or revenue. The copilot reads live data from Databricks through typed, read-only tools.</p>}
-        {messages.map((m) => (
-          <div key={m.id} className={`msg ${m.role}`}>
-            {m.parts.map((p, i) => {
-              if (p.type === "text") return <span key={i}>{p.text}</span>;
-              if (p.type.startsWith("tool-")) {
-                const tp = p as { type: string; state: string; input?: unknown; output?: unknown };
-                const err = tp.output && typeof tp.output === "object" && "error" in tp.output;
-                return (
-                  <div key={i} className="tool">
-                    ⚙ {tp.type.slice(5)}({tp.input ? JSON.stringify(tp.input) : ""}) →{" "}
-                    {tp.state === "output-available" ? (err ? <span className="s-critical">error</span> : "rows from Databricks") : tp.state === "output-error" ? "failed" : "running…"}
-                  </div>
-                );
-              }
-              return null;
-            })}
-            {m.role === "assistant" && <Trace m={m.metadata} />}
-          </div>
-        ))}
-        {error && <div className="msg assistant s-critical">Error: {error.message}</div>}
+      <div className="card-dark chat-panel">
+        <div className="chat-log">
+          {messages.length === 0 && <div className="chat-msg system">Ask about revenue, reliability, crew or disruptions. The agent reads live data from Databricks through typed, read-only tools.</div>}
+          {messages.map((m) => (
+            <div key={m.id} className={`chat-msg ${m.role}`}>
+              {m.parts.map((p, i) => {
+                if (p.type === "text") return <span key={i}>{p.text}</span>;
+                if (p.type.startsWith("tool-")) {
+                  const tp = p as { type: string; state: string; input?: unknown; output?: unknown };
+                  const err = tp.output && typeof tp.output === "object" && "error" in tp.output;
+                  return (
+                    <div key={i} className="tool-call">
+                      ⚙ {tp.type.slice(5)}({tp.input ? JSON.stringify(tp.input) : ""}) →{" "}
+                      {tp.state === "output-available" ? (err ? <span className="s-error">error</span> : "rows from Databricks") : tp.state === "output-error" ? "failed" : "running…"}
+                    </div>
+                  );
+                }
+                return null;
+              })}
+              {m.role === "assistant" && <Trace m={m.metadata} />}
+            </div>
+          ))}
+          {busy && messages.at(-1)?.role === "user" && <div className="chat-msg system">Supervisor Agent is thinking…</div>}
+          {error && <div className="chat-msg system s-error">Error: {error.message}</div>}
+        </div>
         <form className="row" onSubmit={(e) => { e.preventDefault(); send(input); }}>
-          <input style={{ flex: 1 }} value={input} onChange={(e) => setInput(e.target.value)} placeholder="Ask the ops copilot…" maxLength={2000} />
+          <input style={{ flex: 1 }} value={input} onChange={(e) => setInput(e.target.value)} placeholder="Ask the Supervisor Agent…" maxLength={2000} />
           {busy ? <button type="button" className="secondary" onClick={stop}>Stop</button> : <button type="submit">Send</button>}
         </form>
       </div>
       <aside className="grid" style={{ alignContent: "start" }}>
-        <div className="panel">
-          <h2>Model (via AI Gateway)</h2>
-          <p className="muted" style={{ fontSize: 12 }}>Switching models is a config value, not a code change. The other two are always configured as gateway fallbacks.</p>
+        <div className="card-dark" style={{ marginBottom: 0 }}>
+          <div className="section-title">Model (via AI Gateway)</div>
+          <p className="muted" style={{ fontSize: 12, marginTop: 0 }}>Switching models is a config value, not a code change. The others are always configured as gateway fallbacks.</p>
           <select value={model} onChange={(e) => setModel(e.target.value)} style={{ width: "100%" }}>
             {MODELS.map((m) => <option key={m.id} value={m.id}>{m.label}</option>)}
           </select>
         </div>
-        <div className="panel prompts">
-          <h2>Try these</h2>
-          {PROMPTS.map((p) => <button key={p} onClick={() => send(p)} disabled={busy}>{p}</button>)}
+        <div className="card-dark">
+          <div className="section-title">Try these</div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            {PROMPTS.map((p) => <button key={p} className="sample-pill" style={{ textAlign: "left" }} onClick={() => send(p)} disabled={busy}>{p}</button>)}
+          </div>
         </div>
       </aside>
     </div>

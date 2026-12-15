@@ -1,0 +1,61 @@
+/* Additions for the Vercel re-platform (tables, cache badges, workflow timeline,
+   agent trace). Uses the Hub's own tokens from hub.css so it blends in. */
+.data-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.data-table th { text-align: left; color: var(--ej-text-dim); font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--ej-line); font-size: 11px; letter-spacing: .4px; text-transform: uppercase; }
+.data-table td { padding: 8px 10px; border-bottom: 1px solid var(--ej-line); color: var(--ej-text); vertical-align: top; }
+.data-table tr.risk td { background: rgba(255,59,48,0.08); }
+.mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; }
+.muted { color: var(--ej-text-dim); }
+.s-on_time, .s-healthy, .s-done, .s-resolved, .s-success { color: var(--ej-success); }
+.s-delayed, .s-watch, .s-in_progress, .s-medium, .s-running, .s-retrying, .s-warning { color: var(--ej-amber); }
+.s-cancelled, .s-aog, .s-diverted, .s-open, .s-high, .s-critical, .s-error { color: var(--ej-red); }
+.s-rebooked, .s-low, .s-info { color: var(--ej-blue); }
+.vercel-meta { color: var(--ej-text-muted); font-size: 10.5px; font-family: 'JetBrains Mono', ui-monospace, monospace; margin-top: 10px; }
+.vbadge { display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 700; letter-spacing: .4px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--ej-line-2); color: var(--ej-text-dim); white-space: nowrap; }
+.vbadge.cache { border-color: rgba(var(--brand-primary-rgb),.5); color: #B9C1FF; background: rgba(var(--brand-primary-rgb),.12); }
+.vbadge.dyn { border-color: rgba(255,179,0,.45); color: var(--ej-amber); background: rgba(255,179,0,.08); }
+.vbadge.static { border-color: rgba(0,200,83,.45); color: var(--ej-success); background: rgba(0,200,83,.08); }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.grid2 { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; }
+@media (max-width: 1100px) { .grid2 { grid-template-columns: 1fr; } }
+.skel-block { background: linear-gradient(90deg, #1A1A1F, #26262E, #1A1A1F); background-size: 200% 100%; animation: skel 1.2s infinite; border-radius: 10px; }
+@keyframes skel { to { background-position: -200% 0; } }
+.timeline { list-style: none; padding: 0; margin: 0; }
+.timeline li { padding: 8px 0 10px 18px; border-left: 2px solid var(--ej-line-2); position: relative; }
+.timeline li::before { content: ""; position: absolute; left: -6px; top: 13px; width: 10px; height: 10px; border-radius: 50%; background: var(--ej-line-2); }
+.timeline li.done::before { background: var(--ej-success); }
+.timeline li.running::before, .timeline li.retrying::before { background: var(--ej-amber); box-shadow: 0 0 8px rgba(255,179,0,.6); }
+.option { border: 1px solid var(--ej-line-2); border-radius: 12px; padding: 12px 14px; background: var(--ej-shell-3); }
+.option.rec { border-color: var(--brand-primary); box-shadow: var(--shadow-orange); }
+.callout { border: 1px solid rgba(var(--brand-primary-rgb),.45); background: rgba(var(--brand-primary-rgb),.1); border-radius: 10px; padding: 10px 12px; color: #D5DAFF; font-size: 13px; }
+.trace { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10.5px; color: var(--ej-text-muted); border-top: 1px dashed var(--ej-line-2); margin-top: 10px; padding-top: 8px; line-height: 1.6; }
+.tool-call { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; color: var(--ej-text-dim); background: var(--ej-shell); border: 1px dashed var(--ej-line-2); border-radius: 8px; padding: 5px 8px; margin: 6px 0; }
+select, .field { background: var(--ej-shell); color: var(--ej-text); border: 1px solid var(--ej-line-2); border-radius: 8px; padding: 8px 10px; font: inherit; font-size: 13px; }
+a.nav-item { color: inherit; }
+
+/* Panels, badges and controls used by the Vercel-only views (workflow run,
+   agent sidebar), drawn in the Hub's card-dark style. */
+.panel { background: var(--ej-shell-3); color: var(--ej-text); border-radius: 12px; padding: 18px 20px; border: 1px solid var(--ej-line); }
+.panel h2, .panel-head h2 { font-size: 14px; font-weight: 700; margin: 0 0 10px; }
+.panel-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+.panel-head h2 { margin: 0; }
+.badge { display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 700; letter-spacing: .4px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--ej-line-2); color: var(--ej-text-dim); white-space: nowrap; }
+.badge.b-static { border-color: rgba(0,200,83,.45); color: var(--ej-success); background: rgba(0,200,83,.08); }
+.badge.b-cache { border-color: rgba(var(--brand-primary-rgb),.5); color: #B9C1FF; background: rgba(var(--brand-primary-rgb),.12); }
+.badge.b-dyn { border-color: rgba(255,179,0,.45); color: var(--ej-amber); background: rgba(255,179,0,.08); }
+.grid { display: grid; gap: 16px; }
+.grid.g2 { grid-template-columns: 1fr 1fr; }
+@media (max-width: 1100px) { .grid.g2 { grid-template-columns: 1fr !important; } }
+.main button:not(.btn):not(.sample-pill) { background: var(--brand-primary); color: #fff; border: 0; border-radius: 8px; padding: 9px 14px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.main button:not(.btn):not(.sample-pill):disabled { opacity: .5; cursor: not-allowed; }
+.main button.secondary { background: var(--ej-line); border: 1px solid var(--ej-line-2); color: var(--ej-text); }
+.main button.danger { background: var(--ej-red); }
+.main input:not([type=checkbox]):not(.text-input), .main textarea { background: var(--ej-shell); color: var(--ej-text); border: 1px solid var(--ej-line-2); border-radius: 8px; padding: 9px 11px; font: inherit; font-size: 13px; }
+.skeleton { background: linear-gradient(90deg, #1A1A1F, #26262E, #1A1A1F); background-size: 200% 100%; animation: skel 1.2s infinite; border-radius: 10px; min-height: 80px; }
+.chat-panel { display: flex; flex-direction: column; gap: 12px; }
+.chat-panel .chat-log { max-height: none; min-height: 260px; }
+.chat-msg .tool-call { white-space: normal; }
+.chat-msg.assistant .trace { color: #6B7280; border-top-color: #E5E7EB; }
+.chat-msg.assistant .tool-call { background: #F3F4F6; color: #374151; border-color: #D1D5DB; }
+.ticker-status.open, .ticker-status.boarding { background: rgba(79,195,247,.15); color: var(--ej-blue); }
+.ticker-label { z-index: 2; }

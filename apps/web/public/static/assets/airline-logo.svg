@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 56" role="img" aria-label="Airline Intelligence Hub">
+  <!-- Agnostic placeholder logo. White-label deployments overwrite this
+       file (or the logo_url in airline.config.json) with the carrier's
+       real mark. Aircraft glyph + wordmark, brand-neutral palette so it
+       reads on any brand-primary colour. -->
+  <g fill="#FFFFFF">
+    <!-- Aircraft silhouette -->
+    <path d="M48 28 L8 22 L0 24 L0 32 L8 34 L48 28 L72 38 L78 40 L78 44 L72 42 L60 38 L52 38 L48 36 L40 38 L36 40 L32 42 L28 40 L32 38 L40 34 L48 28 Z"/>
+    <!-- Wordmark -->
+    <text x="96" y="34" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="800" letter-spacing="2">AIRLINE</text>
+    <text x="96" y="50" font-family="Inter, system-ui, sans-serif" font-size="9" font-weight="600" letter-spacing="3.2" opacity="0.7">INTELLIGENCE HUB</text>
+  </g>
+</svg>

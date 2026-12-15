@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Airline operations hero placeholder">
+  <!-- Agnostic hero placeholder. Abstract sky gradient + faint aircraft
+       silhouette + scattered cloud blobs. Replaced at runtime by the
+       hero_image_url from airline.config.json. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2A3548"/>
+      <stop offset="55%" stop-color="#1E2533"/>
+      <stop offset="100%" stop-color="#15151A"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="78%" cy="32%" r="55%">
+      <stop offset="0%" stop-color="#F0F4FF" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#F0F4FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+  <!-- Distant clouds -->
+  <g fill="#FFFFFF" opacity="0.05">
+    <ellipse cx="280" cy="640" rx="220" ry="36"/>
+    <ellipse cx="540" cy="700" rx="280" ry="40"/>
+    <ellipse cx="1180" cy="660" rx="320" ry="42"/>
+    <ellipse cx="1420" cy="730" rx="220" ry="34"/>
+  </g>
+  <!-- Stylised aircraft silhouette upper-right -->
+  <g fill="#FFFFFF" opacity="0.18">
+    <path d="M1280 360 L1180 348 L1080 332 L980 332 L820 380 L740 392 L820 404 L980 452 L1080 452 L1180 436 L1280 424 L1340 410 L1280 396 Z"/>
+  </g>
+  <!-- Horizon haze -->
+  <rect x="0" y="700" width="1600" height="200" fill="#FFFFFF" opacity="0.03"/>
+</svg>

@@ -20,7 +20,7 @@ export function SimulateDisruption() {
       <select value={flight} onChange={(e) => setFlight(e.target.value)}>
         {["ZZ100", "ZZ101", "ZZ103", "ZZ104", "ZZ108", "ZZ114"].map((f) => <option key={f}>{f}</option>)}
       </select>
-      <button className="secondary" onClick={go} disabled={pending}>Simulate: Databricks declares a tech cancellation</button>
+      <button className="btn btn-secondary" onClick={go} disabled={pending}>Simulate: Databricks declares a tech cancellation</button>
       {msg && <span className="muted mono">{msg}</span>}
     </div>
   );

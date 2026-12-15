@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Airline Intelligence Hub">
+  <!-- Agnostic favicon placeholder. The "A" monogram is brand-neutral
+       (white-on-dark) and serves as the default until airline.config.json
+       overrides favicon_url. -->
+  <rect width="64" height="64" rx="14" fill="#15151A"/>
+  <path d="M22 46 L30 18 L34 18 L42 46 L37 46 L35 38 L29 38 L27 46 Z M30.4 33.6 L33.6 33.6 L32 27 Z" fill="#FFFFFF"/>
+</svg>

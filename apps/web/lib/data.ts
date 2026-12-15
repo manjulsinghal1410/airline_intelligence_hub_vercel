@@ -80,3 +80,57 @@ export async function getRecoveryPlans() {
   );
   return rows;
 }
+
+// ---- Per-app reads for the Revenue, Reliability, Crew and Disruption pages ----
+
+export type RmsRec = { rec_id: string; route: string; rec_type: string; current_price_gbp: number; recommended_price_gbp: number; reasoning: string; confidence: number; revenue_impact_gbp: number; status: string };
+export async function getRmsRecommendations() {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("rms");
+  const { rows, meta } = await sql<RmsRec>(
+    `SELECT rec_id, route, rec_type, current_price_gbp, recommended_price_gbp, reasoning, confidence, revenue_impact_gbp, status
+       FROM airline_hub.rms_recommendations ORDER BY created_at DESC LIMIT 25`
+  );
+  return { rows, meta, cachedAt: new Date().toISOString() };
+}
+
+export type Ata = { tail_no: string; ata_chapter: string; defects_30d: number; severity: string };
+export async function getAtaBreakdown() {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("fleet");
+  const { rows, meta } = await sql<Ata>(
+    `SELECT tail_no, ata_chapter, defects_30d, severity FROM airline_hub.reliability_ata_chapters ORDER BY defects_30d DESC LIMIT 8`
+  );
+  return { rows, meta, cachedAt: new Date().toISOString() };
+}
+
+export type CrewMember = { crew_id: string; name: string; role: string; base: string; status: string; fatigue_score: number; hours_28d: number };
+export type Pairing = { pairing_id: string; rotation: string; start_at: string; fatigue_max: number; illegal: boolean; missing: string | null };
+export async function getCrew() {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("crew");
+  const roster = await sql<CrewMember>(
+    `SELECT crew_id, name, role, base, status, fatigue_score, hours_28d FROM airline_hub.crew_roster ORDER BY fatigue_score DESC LIMIT 25`
+  );
+  const pairings = await sql<Pairing>(
+    `SELECT pairing_id, rotation, start_at, fatigue_max, illegal,
+            CASE WHEN fo_id IS NULL THEN 'First Officer' WHEN cabin_lead_id IS NULL THEN 'Cabin lead' ELSE NULL END AS missing
+       FROM airline_hub.crew_pairings ORDER BY start_at LIMIT 25`
+  );
+  return { roster: roster.rows, pairings: pairings.rows, meta: roster.meta, cachedAt: new Date().toISOString() };
+}
+
+/** All disruptions (open, in progress and resolved) for the Disruption Engine task board. */
+export async function getDisruptionBoard() {
+  "use cache";
+  cacheLife(OPS_LIFE);
+  cacheTag("disruptions");
+  const { rows, meta } = await sql<Disruption & { voucher_cost_gbp: number; hotel_cost_gbp: number }>(
+    `SELECT id, flight_no, route, reason, status, priority, pax_count, created_at, voucher_cost_gbp, hotel_cost_gbp
+       FROM airline_hub.disruption_events ORDER BY created_at DESC LIMIT 25`
+  );
+  return { rows, meta, cachedAt: new Date().toISOString() };
+}

@@ -14,7 +14,7 @@ export function StartRecovery({ disruptions }: { disruptions: Disruption[] }) {
     setBusy(true);
     const r = await fetch("/api/recovery", { method: "POST", body: JSON.stringify({ disruptionId: id, injectFault: fault }) });
     const j = await r.json();
-    if (r.ok) router.push(`/recovery/${j.runId}`);
+    if (r.ok) router.push(`/disruption/${j.runId}`);
     else { setBusy(false); alert(j.error); }
   }
   return (
@@ -28,7 +28,7 @@ export function StartRecovery({ disruptions }: { disruptions: Disruption[] }) {
         <input type="checkbox" checked={fault} onChange={(e) => setFault(e.target.checked)} />
         Inject a warehouse fault on the first step (shows the automatic step retry)
       </label>
-      <div><button onClick={start} disabled={busy || !id}>{busy ? "Starting…" : "Start durable recovery run"}</button></div>
+      <div><button className="btn" onClick={start} disabled={busy || !id}>{busy ? "Starting…" : "Start durable recovery run"}</button></div>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import { revalidateTag } from "next/cache";
 
-const ALLOWED = new Set(["kpis", "flights", "disruptions", "fleet", "recovery-plans"]);
+const ALLOWED = new Set(["kpis", "flights", "disruptions", "fleet", "recovery-plans", "rms", "crew"]);
 
 /**
  * Webhook called by the customer's side (a Databricks job / change-feed trigger)
