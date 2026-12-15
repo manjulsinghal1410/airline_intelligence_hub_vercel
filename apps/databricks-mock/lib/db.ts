@@ -1,6 +1,6 @@
 import { PGlite } from "@electric-sql/pglite";
 import postgres from "postgres";
-import { SEED_SQL, EXTENSIONS_SQL } from "@/db/sql";
+import { SEED_SQL, EXTENSIONS_SQL, MARGINS_SQL } from "@/db/sql";
 
 /**
  * The mock "lakehouse" storage. Two backends behind one tiny interface:
@@ -37,6 +37,8 @@ async function createDb(): Promise<Db> {
         (s) => tx.unsafe(s),
         async () => (await tx`SELECT to_regclass('airline_hub.recovery_plans') AS t`)[0].t !== null
       );
+      await tx.unsafe(MARGINS_SQL); // idempotent, so databases seeded before it existed get it too
+
     });
     return {
       async query(text, values = []) {
@@ -47,6 +49,7 @@ async function createDb(): Promise<Db> {
   }
   const lite = new PGlite();
   await seedIfEmpty((s) => lite.exec(s), async () => false);
+  await lite.exec(MARGINS_SQL);
   return {
     async query(text, values = []) {
       const res = await lite.query(text, values as never[], { rowMode: "object" });
@@ -67,7 +70,7 @@ export function getDb(): Promise<Db> {
 export async function resetDb() {
   const db = await getDb();
   await db.query("DROP SCHEMA IF EXISTS airline_hub CASCADE");
-  for (const block of [SEED_SQL, EXTENSIONS_SQL]) {
+  for (const block of [SEED_SQL, EXTENSIONS_SQL, MARGINS_SQL]) {
     // Split on statement boundaries so it works through the parameterised path too.
     for (const stmt of block.split(/;\s*\n/).map((s) => s.trim()).filter((s) => s && !/^(--[^\n]*\n?)+$/.test(s))) {
       await db.query(stmt);
