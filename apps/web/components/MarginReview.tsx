@@ -4,7 +4,7 @@ import type { RouteMargin, MarginResponse } from "@/lib/revenue";
 
 // Column label for actual minus budget. The release-preview demo changes this one
 // string on a branch so the analyst can compare preview and production side by side.
-const GAP_LABEL = "Gap";
+const GAP_LABEL = "Gap in percentage points";
 
 type Attempt = { model: string; success: boolean; error?: string };
 type Trace = { requestedModel: string; served?: string; attempts?: Attempt[]; costUsd?: number; ms: number; apiMs?: number };
