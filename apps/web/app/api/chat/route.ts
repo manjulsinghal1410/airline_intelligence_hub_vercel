@@ -53,6 +53,7 @@ export async function POST(req: Request) {
             ...readGateway(part.providerMetadata),
           };
           meta.steps.push(step);
+          stepTools = [];
           return { ...meta };
         }
         case "finish": {

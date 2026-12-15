@@ -3,10 +3,14 @@
  * provider SDK: every call goes through AI Gateway with a "creator/model" string,
  * so switching or adding a model is a config change, not a code change.
  */
+// The fallbacks are deliberately models on AI Gateway's free tier. On this demo
+// account (no paid credit) the Claude primary is refused, and the gateway fails
+// over to GPT-5 mini inside the same request: a real, observable failover on
+// every call. Add credit and Claude serves; no code changes either way.
 export const MODELS = [
-  { id: "anthropic/claude-sonnet-5.5", label: "Claude Sonnet 5.5 (default)" },
-  { id: "openai/gpt-5.4-mini", label: "GPT-5.4 mini" },
-  { id: "google/gemini-3.5-flash", label: "Gemini 3.5 Flash" },
+  { id: "anthropic/claude-sonnet-5.5", label: "Claude Sonnet 5.5 (default, paid tier)" },
+  { id: "openai/gpt-5-mini", label: "GPT-5 mini" },
+  { id: "google/gemini-2.5-flash", label: "Gemini 2.5 Flash" },
 ] as const;
 
 export type ModelId = (typeof MODELS)[number]["id"];

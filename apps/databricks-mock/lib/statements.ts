@@ -41,6 +41,8 @@ function checkGrants(sql: string): string | null {
   return "PERMISSION_DENIED: service principal has SELECT on airline_hub.* and INSERT on airline_hub.recovery_plans only.";
 }
 
+const PG_TYPE: Record<string, string> = { STRING: "text", INT: "int", BIGINT: "bigint", LONG: "bigint", DOUBLE: "float8", FLOAT: "float8", DECIMAL: "numeric", BOOLEAN: "bool", TIMESTAMP: "timestamp", DATE: "date" };
+
 /** Databricks uses :named parameters; Postgres uses $n. */
 function bindParams(sql: string, params: StatementParam[] = []) {
   const values: (string | null)[] = [];
@@ -52,7 +54,9 @@ function bindParams(sql: string, params: StatementParam[] = []) {
       values.push(p.value);
       index.set(name, values.length);
     }
-    return `$${index.get(name)}`;
+    // Databricks params carry a type (default STRING). Cast explicitly so Postgres
+    // can type "$1 IS NULL" style optional filters, like the warehouse does.
+    return `$${index.get(name)}::${PG_TYPE[(p.type ?? "STRING").toUpperCase()] ?? "text"}`;
   });
   return { text, values };
 }

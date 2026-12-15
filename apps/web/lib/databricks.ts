@@ -83,7 +83,12 @@ export async function sql<T = Record<string, unknown>>(
     body: JSON.stringify({
       warehouse_id: WAREHOUSE_ID,
       statement,
-      parameters: params.map((p) => ({ name: p.name, value: p.value === null ? null : String(p.value) })),
+      // Typed parameters, as the Statement Execution API expects (value is always a string).
+      parameters: params.map((p) => ({
+        name: p.name,
+        value: p.value === null ? null : String(p.value),
+        type: typeof p.value === "number" ? "DOUBLE" : typeof p.value === "boolean" ? "BOOLEAN" : "STRING",
+      })),
       wait_timeout: "30s",
       format: "JSON_ARRAY",
       disposition: "INLINE",
