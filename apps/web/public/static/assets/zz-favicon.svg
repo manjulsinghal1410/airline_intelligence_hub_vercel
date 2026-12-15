@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ZZ Airways">
+  <!-- ZZ Airways tail-fin mark on the brand indigo. -->
+  <defs><clipPath id="f"><path d="M14 54 L34 12 Q36 9 40 9 L52 9 Q55 9 54 12 L44 54 Z"/></clipPath></defs>
+  <rect width="64" height="64" rx="14" fill="#5B6CFF"/>
+  <path d="M14 54 L34 12 Q36 9 40 9 L52 9 Q55 9 54 12 L44 54 Z" fill="#FFFFFF"/>
+  <g clip-path="url(#f)" fill="#3E50D6">
+    <path d="M0 28 L64 20 L64 26 L0 34 Z"/>
+    <path d="M0 42 L64 34 L64 40 L0 48 Z" opacity="0.75"/>
+  </g>
+</svg>

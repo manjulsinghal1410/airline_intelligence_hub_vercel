@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="ZZ Airways network at dusk">
+  <!-- ZZ Airways hero: dusk sky over the curve of the earth, the ZZ route
+       network drawn as great-circle arcs from the UK bases, and one aircraft
+       with a contrail. Pure SVG, brand indigo, no photo. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B0D24"/>
+      <stop offset="0.45" stop-color="#1B2160"/>
+      <stop offset="0.72" stop-color="#3A3F9E"/>
+      <stop offset="1" stop-color="#15151A"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.72" cy="0.78" r="0.55">
+      <stop offset="0" stop-color="#FFB27A" stop-opacity="0.55"/>
+      <stop offset="0.35" stop-color="#8E7BFF" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#5B6CFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="earth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1C1F3F"/>
+      <stop offset="1" stop-color="#0E0F1C"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5B6CFF" stop-opacity="0"/>
+      <stop offset="0.6" stop-color="#C9CFFF" stop-opacity="0.9"/>
+      <stop offset="0.75" stop-color="#FFD2AE" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#5B6CFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="trail" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.55"/>
+    </linearGradient>
+    <pattern id="stars" width="160" height="120" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="18" r="1" fill="#fff" opacity=".5"/><circle cx="74" cy="44" r=".8" fill="#fff" opacity=".35"/>
+      <circle cx="131" cy="9" r="1.1" fill="#fff" opacity=".45"/><circle cx="104" cy="96" r=".7" fill="#fff" opacity=".3"/>
+      <circle cx="40" cy="80" r=".9" fill="#fff" opacity=".4"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <rect width="1600" height="560" fill="url(#stars)"/>
+  <rect width="1600" height="900" fill="url(#sun)"/>
+
+  <!-- Earth curve with a lit rim -->
+  <path d="M-200 900 Q800 470 1800 900 Z" fill="url(#earth)"/>
+  <path d="M-200 900 Q800 470 1800 900" fill="none" stroke="url(#rim)" stroke-width="3"/>
+
+  <!-- Route network: great-circle arcs from the UK bases to Europe -->
+  <g fill="none" stroke="#9AA6FF" stroke-width="1.6" stroke-linecap="round" opacity="0.75">
+    <path d="M520 700 Q640 560 780 640" stroke-dasharray="2 7"/>
+    <path d="M520 700 Q700 520 920 660" stroke-dasharray="2 7"/>
+    <path d="M540 690 Q760 470 1060 680" stroke-dasharray="2 7"/>
+    <path d="M560 705 Q860 430 1220 720" stroke-dasharray="2 7"/>
+    <path d="M480 720 Q760 520 980 740" stroke-dasharray="2 7"/>
+    <path d="M600 680 Q960 420 1360 760" stroke-dasharray="2 7"/>
+  </g>
+  <g fill="#FFFFFF">
+    <circle cx="520" cy="700" r="5"/><circle cx="540" cy="690" r="4"/><circle cx="560" cy="705" r="4"/>
+    <circle cx="480" cy="720" r="4"/><circle cx="600" cy="680" r="4"/>
+  </g>
+  <g fill="#C9CFFF">
+    <circle cx="780" cy="640" r="3.5"/><circle cx="920" cy="660" r="3.5"/><circle cx="1060" cy="680" r="3.5"/>
+    <circle cx="1220" cy="720" r="3.5"/><circle cx="980" cy="740" r="3.5"/><circle cx="1360" cy="760" r="3.5"/>
+  </g>
+  <g fill="#5B6CFF" opacity="0.35">
+    <circle cx="520" cy="700" r="14"/><circle cx="780" cy="640" r="10"/><circle cx="1060" cy="680" r="10"/>
+  </g>
+
+  <!-- Aircraft with contrail, climbing out to the right -->
+  <path d="M260 360 Q760 300 1150 228" fill="none" stroke="url(#trail)" stroke-width="5" stroke-linecap="round"/>
+  <g transform="translate(1188 220) rotate(-11) scale(1.25)" fill="#FFFFFF">
+    <path d="M-46 0 Q-40 -5 -20 -5 L34 -5 Q46 -5 52 0 Q46 5 34 5 L-20 5 Q-40 5 -46 0 Z"/>
+    <path d="M2 -4 L-16 -40 L-6 -40 L22 -4 Z"/>
+    <path d="M2 4 L-16 40 L-6 40 L22 4 Z"/>
+    <path d="M-36 -3 L-46 -20 L-40 -20 L-26 -3 Z"/>
+    <path d="M-36 3 L-46 20 L-40 20 L-26 3 Z"/>
+    <path d="M-40 -3 L-48 -12 L-44 -12 L-34 -3 Z" fill="#3E50D6"/>
+  </g>
+</svg>

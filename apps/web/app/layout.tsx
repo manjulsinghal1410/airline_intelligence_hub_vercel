@@ -7,7 +7,7 @@ import { FlightTicker, TickerFallback } from "@/components/panels";
 export const metadata = {
   title: "Airline Intelligence Hub · on Vercel",
   description: "The Airline Intelligence Hub, re-platformed on Vercel over the airline's Databricks lakehouse.",
-  icons: { icon: "/static/assets/airline-favicon.svg" },
+  icons: { icon: "/static/assets/zz-favicon.svg" },
 };
 
 /**
@@ -29,7 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <header className="topnav">
             <div className="topnav-logo">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/static/assets/airline-logo.svg" alt="Airline Intelligence Hub" className="topnav-logo-svg" style={{ maxWidth: "180px" }} />
+              <img src="/static/assets/zz-logo.svg" alt="ZZ Airways Intelligence Hub" className="topnav-logo-svg" style={{ height: 38, maxWidth: "200px" }} />
             </div>
             <div className="topnav-title">
               Operations Intelligence Centre

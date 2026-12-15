@@ -59,3 +59,4 @@ a.nav-item { color: inherit; }
 .chat-msg.assistant .tool-call { background: #F3F4F6; color: #374151; border-color: #D1D5DB; }
 .ticker-status.open, .ticker-status.boarding { background: rgba(79,195,247,.15); color: var(--ej-blue); }
 .ticker-label { z-index: 2; }
+.hero-bg { background-position: center 45%; }

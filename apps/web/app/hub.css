@@ -1756,5 +1756,5 @@ code {
   --brand-nav-bg: #15151A; --brand-sidebar-bg: #15151A; --brand-card-border: #5B6CFF;
   --brand-font: Inter, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
   --brand-font-heading: Inter, Arial Black, Arial, sans-serif; --brand-logo-width: 180px;
-  --brand-hero-image: url('/static/assets/airline-hero.svg');
+  --brand-hero-image: url('/static/assets/zz-hero.svg');
 }
