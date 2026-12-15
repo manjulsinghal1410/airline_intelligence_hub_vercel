@@ -190,15 +190,19 @@ async function draftPlan(impact: Impact, options: Options, events: WritableStrea
     model: DEFAULT_MODEL,
     providerOptions: { gateway: { models: fallbacksFor(DEFAULT_MODEL), tags: gatewayTags("recovery-workflow") } },
     output: Output.object({ schema: planSchema }),
-    maxOutputTokens: 1500,
+    // 4000, not 1500: reasoning models (gpt-5-mini is the free-tier fallback) spend
+    // part of the budget on hidden reasoning tokens. At 1500 the JSON was cut off and
+    // failed to parse (AI_NoObjectGeneratedError). Still a hard cap per draft.
+    maxOutputTokens: 4000,
     system: `You are an airline Integrated Operations Control Centre planner. Propose 2-3 concrete recovery options for one disruption, using ONLY the data given. Reference tails, crew ids and flight numbers exactly. ${COST_RULES}`,
     prompt: JSON.stringify({ impact, options }),
   });
   const plan = result.output;
   const gw = readGateway(result.providerMetadata);
-  await write(events, { type: "plan", plan, model: result.response.modelId, costUsd: gw.costUsd, attempts: gw.attempts });
-  await progress(events, { step: "draft", state: "done", detail: `${plan.options.length} options drafted by ${result.response.modelId}` });
-  return { plan, model: result.response.modelId };
+  const servedBy = gw.served ?? result.response.modelId;
+  await write(events, { type: "plan", plan, model: servedBy, costUsd: gw.costUsd, attempts: gw.attempts });
+  await progress(events, { step: "draft", state: "done", detail: `${plan.options.length} options drafted by ${servedBy}` });
+  return { plan, model: servedBy };
 }
 draftPlan.maxRetries = 2;
 

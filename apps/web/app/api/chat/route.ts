@@ -20,7 +20,7 @@ export async function POST(req: Request) {
     instructions: COPILOT_INSTRUCTIONS,
     tools: copilotTools,
     stopWhen: isStepCount(8), // hard cap on tool-loop iterations = hard cap on cost per turn
-    maxOutputTokens: 1500,
+    maxOutputTokens: 4000, // per step; leaves room for reasoning tokens on reasoning-model fallbacks
     providerOptions: {
       gateway: { models: fallbacksFor(primary), tags: gatewayTags("copilot") },
     },
@@ -44,13 +44,15 @@ export async function POST(req: Request) {
           stepTools.push(part.toolName);
           return undefined;
         case "finish-step": {
+          const gw = readGateway(part.providerMetadata);
+          const { served, ...gwRest } = gw;
           const step: StepTrace = {
-            model: part.response.modelId,
+            model: served ?? part.response.modelId,
             inputTokens: part.usage.inputTokens ?? 0,
             outputTokens: part.usage.outputTokens ?? 0,
             ms: Date.now() - stepStarted,
             tools: stepTools,
-            ...readGateway(part.providerMetadata),
+            ...gwRest,
           };
           meta.steps.push(step);
           stepTools = [];

@@ -17,7 +17,7 @@ export type StepTrace = {
 export type TurnMetadata = { requestedModel: string; steps: StepTrace[]; totalMs?: number; totalCostUsd?: number };
 
 // Gateway metadata is loosely typed JSON; read it defensively.
-export function readGateway(meta: unknown): Pick<StepTrace, "provider" | "costUsd" | "attempts"> {
+export function readGateway(meta: unknown): Pick<StepTrace, "provider" | "costUsd" | "attempts"> & { served?: string } {
   const g = (meta as { gateway?: Record<string, unknown> } | undefined)?.gateway;
   if (!g) return {};
   const routing = g.routing as { finalProvider?: string; resolvedProvider?: string } | undefined;
@@ -27,5 +27,7 @@ export function readGateway(meta: unknown): Pick<StepTrace, "provider" | "costUs
     error: a.providerAttempts?.find((p) => p.error)?.error,
   }));
   const cost = Number(g.cost ?? g.marketCost);
-  return { provider: routing?.finalProvider ?? routing?.resolvedProvider, costUsd: Number.isFinite(cost) ? cost : undefined, attempts };
+  // The response modelId echoes the requested model; the successful gateway attempt is the one that served.
+  const served = attempts?.filter((a) => a.success).at(-1)?.model;
+  return { served, provider: routing?.finalProvider ?? routing?.resolvedProvider, costUsd: Number.isFinite(cost) ? cost : undefined, attempts };
 }
