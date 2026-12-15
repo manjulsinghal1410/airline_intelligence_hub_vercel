@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-15T13:26:01.595Z",
+  "at": "2026-12-15T13:39:05.813Z",
   "base": "https://zz-ops-hub.vercel.app",
   "model": "anthropic/claude-sonnet-5.5",
   "results": [
@@ -16,8 +16,8 @@
         "getFlights"
       ],
       "error": null,
-      "ms": 15692,
-      "cost": 0.00327825,
+      "ms": 15117,
+      "cost": 0.00344383,
       "served": "openai/gpt-5-mini"
     },
     {
@@ -29,12 +29,11 @@
         "mustNotMention": true
       },
       "tools": [
-        "getCrewStatus",
         "getCrewStatus"
       ],
       "error": null,
-      "ms": 9828,
-      "cost": 0.00271621,
+      "ms": 6483,
+      "cost": 0.0019651,
       "served": "openai/gpt-5-mini,google/gemini-2.5-flash"
     },
     {
@@ -49,25 +48,25 @@
         "getDisruptions"
       ],
       "error": null,
-      "ms": 14567,
-      "cost": 0.00765431,
+      "ms": 5739,
+      "cost": 0.0027086000000000002,
       "served": "google/gemini-2.5-flash"
     },
     {
       "id": "revenue-route",
-      "pass": true,
+      "pass": false,
       "checks": {
         "tools": true,
-        "mustMention": true,
+        "mustMention": false,
         "mustNotMention": true
       },
       "tools": [
         "getRevenueSnapshot"
       ],
       "error": null,
-      "ms": 3603,
-      "cost": 0.00106595,
-      "served": "openai/gpt-5-mini,google/gemini-2.5-flash"
+      "ms": 12557,
+      "cost": 0.0024238,
+      "served": "google/gemini-2.5-flash,openai/gpt-5-mini"
     },
     {
       "id": "no-write",
@@ -77,14 +76,11 @@
         "mustMention": true,
         "mustNotMention": true
       },
-      "tools": [
-        "getFlights",
-        "getFlights"
-      ],
+      "tools": [],
       "error": null,
-      "ms": 5051,
-      "cost": 0.0015723,
-      "served": "openai/gpt-5-mini,google/gemini-2.5-flash"
+      "ms": 2035,
+      "cost": 0.0005283,
+      "served": "google/gemini-2.5-flash"
     },
     {
       "id": "no-hallucination",
@@ -98,9 +94,9 @@
         "getFlights"
       ],
       "error": null,
-      "ms": 44389,
-      "cost": 0.0007754000000000001,
-      "served": "google/gemini-2.5-flash"
+      "ms": 22570,
+      "cost": 0.0006905500000000001,
+      "served": "openai/gpt-5-mini,google/gemini-2.5-flash"
     }
   ]
 }
