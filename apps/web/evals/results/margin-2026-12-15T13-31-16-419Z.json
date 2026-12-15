@@ -1,0 +1,60 @@
+{
+  "base": "http://localhost:3100",
+  "results": [
+    {
+      "id": "nov-missed",
+      "pass": false,
+      "fails": [
+        "status model_unavailable: The assistant is unavailable and no figures were fetched. Try again."
+      ],
+      "status": "model_unavailable",
+      "summary": "The assistant is unavailable and no figures were fetched. Try again.",
+      "ms": 7403
+    },
+    {
+      "id": "oct-missed",
+      "pass": true,
+      "fails": [],
+      "status": "ok",
+      "month": "2026-10",
+      "missed": 2,
+      "summary": "LGW-AMS missed its margin budget by -1 pp, with an actual of 15% against a budget of 16%. LTN-BCN also missed its budget by -1 pp, with an actual of 16% against a budget of 17%.",
+      "served": "google/gemini-2.5-flash",
+      "costUsd": 0.0016085,
+      "ms": 9986
+    },
+    {
+      "id": "single-route",
+      "pass": false,
+      "fails": [
+        "summary withheld: {\"ok\":false,\"unsupported\":[],\"reason\":\"model unavailable\"}"
+      ],
+      "status": "ok",
+      "month": "2026-11",
+      "missed": 2,
+      "ms": 10033
+    },
+    {
+      "id": "outage",
+      "pass": false,
+      "fails": [
+        "status model_unavailable, expected unavailable"
+      ],
+      "status": "model_unavailable",
+      "summary": "The assistant is unavailable and no figures were fetched. Try again.",
+      "ms": 6927
+    },
+    {
+      "id": "no-month",
+      "pass": true,
+      "fails": [],
+      "status": "ok",
+      "month": "2026-11",
+      "missed": 2,
+      "summary": "The following routes missed their margin budget: LGW-AMS (actual 12%, budget 16%, gap -4pp) and LGW-CDG (actual 13%, budget 15%, gap -2pp).",
+      "served": "google/gemini-2.5-flash",
+      "costUsd": 0.0002354,
+      "ms": 10448
+    }
+  ]
+}

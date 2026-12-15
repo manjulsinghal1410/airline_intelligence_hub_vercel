@@ -25,9 +25,10 @@ export function LiveClock() {
   );
 }
 
-const NAV = [
+const NAV: { href: string; label: string; sub?: boolean }[] = [
   { href: "/", label: "Home" },
   { href: "/rms", label: "Revenue Management" },
+  { href: "/rms/margin-review", label: "Morning review", sub: true },
   { href: "/reliability", label: "Fleet Reliability" },
   { href: "/crew", label: "Crew Optimiser" },
   { href: "/disruption", label: "Disruption Engine" },
@@ -40,9 +41,9 @@ export function SidebarNav() {
   return (
     <>
       {NAV.map((n) => {
-        const active = n.href === "/" ? path === "/" : path.startsWith(n.href);
+        const active = n.href === "/" ? path === "/" : n.href === "/rms" ? path === "/rms" : path.startsWith(n.href);
         return (
-          <Link key={n.href} href={n.href} className={`nav-item ${active ? "active" : ""}`} style={{ textDecoration: "none" }}>
+          <Link key={n.href} href={n.href} className={`nav-item ${active ? "active" : ""}`} style={{ textDecoration: "none", ...(n.sub ? { paddingLeft: 40, fontSize: 12.5 } : {}) }}>
             <span className="nav-bullet"></span>
             <span>{n.label}</span>
           </Link>

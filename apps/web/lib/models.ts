@@ -31,4 +31,4 @@ export function fallbacksFor(primary: ModelId): string[] {
 }
 
 /** Tags show up in AI Gateway usage + spend reports, so Finance can split cost by feature. */
-export const gatewayTags = (feature: "copilot" | "recovery-workflow" | "eval") => ["app:zz-ops-hub", `feature:${feature}`];
+export const gatewayTags = (feature: "copilot" | "recovery-workflow" | "eval" | "margin-review") => ["app:zz-ops-hub", `feature:${feature}`];

@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "eval": "node evals/run.mjs"
+    "eval": "node evals/run.mjs",
+    "eval:margin": "node evals/margin.mjs"
   },
   "dependencies": {
     "@ai-sdk/gateway": "^4.0.167",

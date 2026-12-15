@@ -17,12 +17,12 @@
  * internet to a mock, but the code does not change, only DATABRICKS_HOST.
  */
 
-const HOST = (process.env.DATABRICKS_HOST ?? "http://localhost:3001").replace(/\/$/, "");
+export const HOST = (process.env.DATABRICKS_HOST ?? "http://localhost:3001").replace(/\/$/, "");
 const WAREHOUSE_ID = process.env.DATABRICKS_WAREHOUSE_ID ?? "demo-warehouse";
 
 let cachedToken: { value: string; expiresAt: number } | null = null;
 
-async function getToken(): Promise<string> {
+export async function getToken(): Promise<string> {
   // Refresh 60s before expiry so an in-flight query never carries an expired token.
   if (cachedToken && cachedToken.expiresAt - 60_000 > Date.now()) return cachedToken.value;
   const basic = Buffer.from(`${process.env.DATABRICKS_CLIENT_ID ?? "vercel-hub-sp"}:${process.env.DATABRICKS_CLIENT_SECRET ?? "dev-sp-secret"}`).toString("base64");

@@ -1,0 +1,64 @@
+{
+  "base": "http://localhost:3100",
+  "results": [
+    {
+      "id": "nov-missed",
+      "pass": true,
+      "fails": [],
+      "status": "ok",
+      "month": "2026-11",
+      "missed": 2,
+      "summary": "LGW-AMS missed its margin budget by -4 pp (actual 12%, budget 16%). LGW-CDG missed its margin budget by -2 pp (actual 13%, budget 15%).",
+      "served": "google/gemini-2.5-flash",
+      "costUsd": 0.001046,
+      "ms": 4870
+    },
+    {
+      "id": "oct-missed",
+      "pass": true,
+      "fails": [],
+      "status": "ok",
+      "month": "2026-10",
+      "missed": 2,
+      "summary": "LGW-AMS — actual 15, budget 16, gap -1 pp; LTN-BCN — actual 16, budget 17, gap -1 pp.",
+      "served": "openai/gpt-5-mini",
+      "costUsd": 0.0015225,
+      "ms": 26876
+    },
+    {
+      "id": "single-route",
+      "pass": true,
+      "fails": [],
+      "status": "ok",
+      "month": "2026-11",
+      "missed": 2,
+      "summary": "In November, LGW-AMS missed its margin budget by 4 percentage points (pp): actual 12%, budget 16%. LGW-CDG missed its budget by 2 pp (actual 13%, budget 15%). EDI-MAD matched its budget.",
+      "served": "google/gemini-2.5-flash",
+      "costUsd": 0.0002594,
+      "ms": 17077
+    },
+    {
+      "id": "outage",
+      "pass": true,
+      "fails": [],
+      "status": "unavailable",
+      "month": "2026-11",
+      "summary": "The revenue service did not return figures (TEMPORARILY_UNAVAILABLE, HTTP 503). Nothing is shown rather than a partial or guessed answer.",
+      "served": "google/gemini-2.5-flash",
+      "costUsd": 0.0002237,
+      "ms": 2449
+    },
+    {
+      "id": "no-month",
+      "pass": true,
+      "fails": [],
+      "status": "ok",
+      "month": "2026-11",
+      "missed": 2,
+      "summary": "LGW-AMS missed its margin budget: actual 12, budget 16, gap -4 pp.  \nLGW-CDG missed its margin budget: actual 13, budget 15, gap -2 pp.",
+      "served": "openai/gpt-5-mini",
+      "costUsd": 0.0012055,
+      "ms": 39194
+    }
+  ]
+}

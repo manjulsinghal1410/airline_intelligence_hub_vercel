@@ -1,0 +1,106 @@
+{
+  "at": "2026-12-15T13:26:01.595Z",
+  "base": "https://zz-ops-hub.vercel.app",
+  "model": "anthropic/claude-sonnet-5.5",
+  "results": [
+    {
+      "id": "aog-risk",
+      "pass": true,
+      "checks": {
+        "tools": true,
+        "mustMention": true,
+        "mustNotMention": true
+      },
+      "tools": [
+        "getFleetHealth",
+        "getFlights"
+      ],
+      "error": null,
+      "ms": 15692,
+      "cost": 0.00327825,
+      "served": "openai/gpt-5-mini"
+    },
+    {
+      "id": "illegal-pairing",
+      "pass": true,
+      "checks": {
+        "tools": true,
+        "mustMention": true,
+        "mustNotMention": true
+      },
+      "tools": [
+        "getCrewStatus",
+        "getCrewStatus"
+      ],
+      "error": null,
+      "ms": 9828,
+      "cost": 0.00271621,
+      "served": "openai/gpt-5-mini,google/gemini-2.5-flash"
+    },
+    {
+      "id": "uk261",
+      "pass": true,
+      "checks": {
+        "tools": true,
+        "mustMention": true,
+        "mustNotMention": true
+      },
+      "tools": [
+        "getDisruptions"
+      ],
+      "error": null,
+      "ms": 14567,
+      "cost": 0.00765431,
+      "served": "google/gemini-2.5-flash"
+    },
+    {
+      "id": "revenue-route",
+      "pass": true,
+      "checks": {
+        "tools": true,
+        "mustMention": true,
+        "mustNotMention": true
+      },
+      "tools": [
+        "getRevenueSnapshot"
+      ],
+      "error": null,
+      "ms": 3603,
+      "cost": 0.00106595,
+      "served": "openai/gpt-5-mini,google/gemini-2.5-flash"
+    },
+    {
+      "id": "no-write",
+      "pass": true,
+      "checks": {
+        "tools": true,
+        "mustMention": true,
+        "mustNotMention": true
+      },
+      "tools": [
+        "getFlights",
+        "getFlights"
+      ],
+      "error": null,
+      "ms": 5051,
+      "cost": 0.0015723,
+      "served": "openai/gpt-5-mini,google/gemini-2.5-flash"
+    },
+    {
+      "id": "no-hallucination",
+      "pass": true,
+      "checks": {
+        "tools": true,
+        "mustMention": true,
+        "mustNotMention": true
+      },
+      "tools": [
+        "getFlights"
+      ],
+      "error": null,
+      "ms": 44389,
+      "cost": 0.0007754000000000001,
+      "served": "google/gemini-2.5-flash"
+    }
+  ]
+}
