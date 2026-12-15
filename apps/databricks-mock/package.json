@@ -1,0 +1,24 @@
+{
+  "name": "databricks-mock",
+  "version": "1.0.0",
+  "description": "Mock of the customer's Databricks workspace (Statement Execution API + OAuth M2M)",
+  "scripts": {
+    "dev": "next dev -p 3001",
+    "build": "next build",
+    "start": "next start -p 3001",
+    "embed-sql": "python3 scripts/embed-sql.py"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "next": "^16.5.1",
+    "postgres": "^4.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "typescript": "^7.0.2"
+  },
+  "private": true
+}
