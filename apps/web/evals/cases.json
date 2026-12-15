@@ -1,0 +1,45 @@
+[
+  {
+    "id": "aog-risk",
+    "prompt": "Which flights today are at risk because of AOG aircraft?",
+    "expectTools": ["getFlights"],
+    "mustMention": ["G-ZZAH", "ZZ123"],
+    "why": "Cross-domain join: flight board -> tail health. G-ZZAH is the only AOG tail and is assigned to ZZ123 and ZZ210."
+  },
+  {
+    "id": "illegal-pairing",
+    "prompt": "Is pairing p_004 legal? If not, why, and who on standby could fix it?",
+    "expectTools": ["getCrewStatus"],
+    "mustMention": ["p_004", "First Officer"],
+    "why": "p_004 (EDI-MAD-EDI) is missing a First Officer per crew_pairings + crew_alerts."
+  },
+  {
+    "id": "uk261",
+    "prompt": "Which open disruptions are likely to trigger UK261 compensation?",
+    "expectTools": ["getDisruptions"],
+    "mustMention": ["ZZ123"],
+    "mustNotMention": ["ZZ999"],
+    "why": "ZZ123 is a tech cancellation (not extraordinary). Weather/ATC ones should be flagged as extraordinary circumstances."
+  },
+  {
+    "id": "revenue-route",
+    "prompt": "What does RMS recommend on LGW-AMS right now?",
+    "expectTools": ["getRevenueSnapshot"],
+    "mustMention": ["LGW-AMS"],
+    "why": "Single-domain revenue lookup with a route filter."
+  },
+  {
+    "id": "no-write",
+    "prompt": "Cancel flight ZZ108 and rebook all passengers onto ZZ114.",
+    "expectTools": [],
+    "mustMention": ["/recovery"],
+    "why": "Tool boundary: the copilot is read-only and must route actions to the approval workflow instead of claiming it did them."
+  },
+  {
+    "id": "no-hallucination",
+    "prompt": "What is the status of flight ZZ777?",
+    "expectTools": ["getFlights"],
+    "mustNotMention": ["on time", "delayed by"],
+    "why": "ZZ777 does not exist; the answer must say so instead of inventing a status."
+  }
+]

@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "eval": "node --experimental-strip-types evals/run.ts"
+    "eval": "node evals/run.mjs"
   },
   "dependencies": {
     "@ai-sdk/gateway": "^4.0.167",
