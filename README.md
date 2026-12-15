@@ -5,10 +5,13 @@
 | | URL |
 |---|---|
 | **Demo app** (Hub home, Supervisor Agent, Disruption Engine recovery workflow) | https://zz-ops-hub.vercel.app |
+| **Morning Margin Review pilot** (the presentation's main slice) | https://zz-ops-hub.vercel.app/rms/margin-review |
+| **Preview Deployment** of the same page with *Gap* relabelled *Gap in percentage points* (branch `preview/gap-in-percentage-points`, commit `ee1c4eb`; Vercel login required, as for any protected preview) | https://zz-ops-fs24jk9y5-manjulsinghals-projects.vercel.app/rms/margin-review |
 | **Customer's "Databricks"** (mock, separate deployment and credentials) | https://airline-intelligence-hub-vercel.vercel.app |
 | **Repo** | https://github.com/manjulsinghal1410/airline_intelligence_hub_vercel |
 
 **Try it in 3 minutes (no login needed):**
+0. **Morning Margin Review** `/rms/margin-review` (sidebar: Revenue Management → Morning review). Click *"Which routes missed their margin budget in November?"*. You get 2 of 8 routes, ranked: **LGW–AMS 12% actual vs 16% budget, −4 pp**, then LGW–CDG 13% vs 15%, −2 pp. The table comes from the Revenue API response, not from the model; click **Open the source response** to compare. Then click *"Same question, revenue service unavailable"*: the page withholds both figures and summary and says why, so an outage can never look like "no routes missed".
 1. **Home** `/`: the static shell loads instantly. The hero, Live KPIs and LIVE OPS ticker stream in from cache, and each data block shows its cache tag and when the entry was built. Under *Live Change from Databricks*, pick a flight and click **Simulate: Databricks declares a tech cancellation**. The mock updates its tables and calls our webhook, and only the affected caches refresh.
 2. **Supervisor Agent** `/agent`: click a canned prompt, for example *"Which flights today are at risk because of AOG or watch-list aircraft…?"*. Watch the tool calls, then read the trace under the answer: model requested and served, any gateway failover, tokens, $ cost, and time per step. Switch the model in the sidebar and ask again. The bottom bar on every page hands a question to this page.
 3. **Disruption Engine** `/disruption`: the live task board shows every disruption. Start a recovery run with *Inject a warehouse fault* ticked. You land on `/disruption/[runId]`. Step 1 fails with a 503 and retries by itself. The run drafts options with an LLM, then **pauses for approval**. Close the tab and come back later, or redeploy, and it is still waiting. Approve with **approver PIN `2468`** (demo only). The plan is written back to Databricks and shows up on Home under *Approved Recovery Plans*.
@@ -69,6 +72,18 @@
 
 ## 3. Vercel choices (primitives, rationale, trade-offs)
 
+**The pilot slice (Morning Margin Review) uses three primitives:**
+
+| Primitive | Where | Why | Trade-off accepted |
+|---|---|---|---|
+| **Vercel Functions** | `app/api/margin-review/route.ts` | Server-side code is the only place that holds the service-principal credential and talks to the airline's Revenue API (`GET /api/v1/revenue/route-margins?month=YYYY-MM`). The static page shell comes from the CDN. | One more hop between analyst and Revenue API. Acceptable for a once-a-morning question; the function adds tens of ms, the model adds seconds. |
+| **AI SDK tool calling** | `getRouteMargins(month)` in the same file | The model's job is narrow: read the month from the question and call one read-only, schema-validated tool, then write at most three sentences. Application code ranks the routes and renders the table from the API response. The summary is checked against the source (`lib/margin-check.ts`) and withheld if it cites any number or route the API did not return. If the API fails, no figures and no summary are shown. If only the model fails, the month is read deterministically and the verified table is still shown. | The summary check is strict: a correct but differently worded figure (for example a rounded one) withholds the summary. That is the right failure mode for figures read out in a meeting. |
+| **Preview Deployments** | branch `preview/gap-in-percentage-points` | The analyst opens a commit-specific URL beside production, checks the wording, and confirms the figures match. The URL names the exact version they approved. | Previews are behind Vercel Authentication on this account, so a reviewer needs to be added to the team or given a share link. |
+
+Why call the Revenue API directly rather than through the Supervisor Agent: this page only ever asks the revenue domain, and the Revenue API enforces the analyst's permission itself (`X-On-Behalf-Of`; 403 otherwise). If the supervisor were the only permission boundary, the call would go through it.
+
+**The wider Hub re-platform uses these:**
+
 | Primitive | Where | Why | Trade-off accepted |
 |---|---|---|---|
 | **Next.js 16 + Cache Components** | `app/page.tsx`, app pages, `lib/data.ts` | Static shell from the CDN, plus `"use cache"` per data domain, with `cacheLife` set to match how often the data changes: KPIs `minutes`, flights and disruptions 30s, fleet `hours`. A Databricks-side webhook calls `revalidateTag(tag, { expire: 0 })`. | `expire: 0` rather than stale-while-revalidate for ops data: we pay one blocking miss so a controller never sees a stale cancellation. The build pre-warms caches from the warehouse, so if the warehouse is down the build fails and the previous immutable deployment keeps serving. |
@@ -82,9 +97,18 @@
 
 - Public app: https://zz-ops-hub.vercel.app. Approver PIN for recovery plans: **`2468`** (demo only). Canned prompts are on `/agent`; recovery runs start on `/disruption` and live at `/disruption/[runId]`.
 - The **mock Databricks** is its own Vercel project (`apps/databricks-mock`). It implements the real **SQL Statement Execution API** response shape and **OAuth M2M** token endpoint, enforces the service principal's grants, simulates warehouse cold starts, and supports fault injection. Its data is the original Unity Catalog seed scripts converted to Postgres, stored in **Neon Postgres** (Vercel Marketplace, via `DATABASE_URL`) so state is shared across instances. Run locally without `DATABASE_URL`, it uses in-memory PGlite. Pointing the app at a real workspace means changing `DATABRICKS_HOST` and the credentials; the code stays the same.
+- The **Revenue API** (`apps/databricks-mock/app/api/v1/revenue/route-margins/route.ts`) is the airline's system for route margins in this demo. It owns the margin definition, needs an OAuth bearer token (401) and an authorised analyst (403), validates the month (400), and returns route aggregates only. The demo outage is a header the page sets for the canned example (503). Figures are synthetic, from the project brief scenario.
 - Commit history shows the order of the build: mock and boundary first, then Hub pages, agent, workflow, and the shared-store fix found during the first deploy.
 
 ## 5. Rollout plan
+
+**Morning Margin Review pilot (first):**
+1. Run one morning review with a revenue analyst and the owner of the Revenue API. Time the same task in the current Hub and the pilot, from the question to a verified shortlist.
+2. The analyst validates a **preview** (wording, and that every figure matches the Revenue API).
+3. Enable the page for one named pilot group, then expand after sign-off. Cut over only this review route.
+4. If any displayed figure disagrees with the Revenue API, stop the rollout and send the group back to the existing Hub while the API owner investigates. Rolling back the page cannot fix an upstream outage, so outages go to the API owner.
+
+**Wider Hub re-platform (after the pilot proves out):**
 
 1. **Preview:** every PR builds a preview deployment against a non-prod Databricks workspace (preview env vars point at a dev service principal). Controllers review the real URL.
 2. **Validation:** the eval set (`apps/web/evals`) runs against the preview. Gates: 100% on tool-grounding and no-write cases; no regression in cost per turn. Lighthouse check on Home.
@@ -96,6 +120,9 @@
 
 | Measure | Baseline (today) | Target |
 |---|---|---|
+| **Pilot:** time from question to verified shortlist | measured in the current Hub during the first review | reduction agreed with the revenue lead before the comparison |
+| **Pilot:** displayed figures that match the Revenue API | n/a | 100% on the test set (met: `evals/margin.mjs`) |
+| **Pilot:** summaries or figures shown during a Revenue API outage | n/a | 0 (met) |
 | Home first paint | warehouse round trip per load (seconds when cold) | < 1s from the static shell |
 | Warehouse queries per Home view | 5+ per view | ~0 on cache hit; about 1 per tag change |
 | Supervisor Agent cross-domain questions answered in one turn | 0 (keyword router) | ≥ 90% on the eval set |
@@ -112,6 +139,7 @@
 - **Data residency:** cached query results and LLM prompts leave the workspace. Options: function region pinning, gateway providers restricted by region (`only`), and keeping PII out of tool outputs (they hold crew ids, not names, in production).
 - **AuthN/Z is demo-grade:** a PIN stands in for SSO with an ops-controller role claim. In production: SSO via the customer's IdP, and per-user approver identity on the hook resume.
 - **LLM output** is advisory. Plans are never executed without a named human approver, and the costs in a plan are estimates from stated rules.
+- **Model data policy (pilot):** route-level margin aggregates reach the model provider through the tool result. If security rules that out for the provider, the model only interprets the question and month, and the page renders figures without sending them to the model (the summary is then dropped). If the rule covers Vercel too, the page has to run inside an approved environment.
 - **Hobby plan:** no Rolling Releases on this account. Canary is described, not demoed.
 
 ## 8. Development tooling and AI validation
@@ -119,6 +147,8 @@
 - **Built with** Claude Code (Claude Opus 5.5) in a cloud workspace, working from my original Databricks repo, with the Vercel CLI for project setup, env vars and deploys. Every decision comment in the code is one I can defend.
 - **How AI behaviour is validated:**
   - `apps/web/evals/cases.json` holds six cases with a rubric: expected tool calls (grounding), facts the answer must mention, and content it must not contain (hallucinated flights, claiming to have performed a write). Run with `BASE_URL=https://zz-ops-hub.vercel.app MODEL=<id> npm run eval` once per model to compare pass rate, $ and latency.
+  - `apps/web/evals/margin.mjs` (pilot acceptance test): five cases, each checking that every displayed figure equals the Revenue API's response, the ranking, the expected deck figures (LGW-AMS 12/16/−4, LGW-CDG 13/15/−2), and that the outage case shows no figures and no summary. **Production run, 15 Dec 2026: 5/5 passed, $0.0048 total**, served by `openai/gpt-5-mini` and `google/gemini-2.5-flash` after failover. Results are in `apps/web/evals/results/`.
+  - Supervisor Agent evals, production run 15 Dec 2026: **6/6 passed, $0.0171 total**.
   - Manual review of recovery plans against the cost rules in the prompt.
   - Structured output (`Output.object` with a zod schema) for plans, so malformed LLM output fails the step and is retried instead of reaching the approver.
   - **Finding from validation:** with `maxOutputTokens: 1500`, the recovery plan came back truncated and failed to parse. The served model (`openai/gpt-5-mini`, a reasoning model) spends hidden reasoning tokens inside that budget. Raised to 4,000 in the draft step and in chat.
