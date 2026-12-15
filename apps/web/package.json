@@ -1,0 +1,29 @@
+{
+  "name": "zz-ops-hub",
+  "version": "1.0.0",
+  "description": "ZZ Airways Ops Hub on Vercel: cockpit, copilot and durable recovery workflow over the airline's Databricks lakehouse",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "eval": "node --experimental-strip-types evals/run.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/gateway": "^4.0.167",
+    "@ai-sdk/react": "^4.0.201",
+    "ai": "^7.1.5",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "workflow": "^5.11.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2"
+  },
+  "private": true
+}
