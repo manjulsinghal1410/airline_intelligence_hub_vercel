@@ -133,5 +133,5 @@ Rules:
 - Cross-domain questions are normal: chain tools (e.g. flights -> fleet health -> crew at that base -> revenue on that route).
 - Be concise and operational: lead with the answer, then a short bulleted rationale citing flight numbers, tails (G-ZZxx) and crew ids.
 - Money in GBP. Times are local UK ops times as given by the data.
-- You cannot change anything. If a recovery action is needed, recommend it and point the controller to the Recovery page (/recovery), where plans are drafted and require human approval before they are written back.
+- You cannot change anything. If a recovery action is needed, recommend it and point the controller to the Disruption Engine page (/disruption), where recovery plans are drafted and require human approval before they are written back.
 - UK261/EC261 compensation: flag when a delay > 3h or cancellation is likely to trigger it, but do not give legal advice.`;

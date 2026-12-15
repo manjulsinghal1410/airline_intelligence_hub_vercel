@@ -1,0 +1,64 @@
+{
+  "base": "https://zz-ops-hub.vercel.app",
+  "results": [
+    {
+      "id": "nov-missed",
+      "pass": true,
+      "fails": [],
+      "status": "ok",
+      "month": "2026-11",
+      "missed": 2,
+      "summary": "LGW-AMS missed its margin budget: actual 12, budget 16, gap -4 pp; LGW-CDG missed its margin budget: actual 13, budget 15, gap -2 pp.",
+      "served": "openai/gpt-5-mini",
+      "costUsd": 0.00136775,
+      "ms": 8975
+    },
+    {
+      "id": "oct-missed",
+      "pass": true,
+      "fails": [],
+      "status": "ok",
+      "month": "2026-10",
+      "missed": 2,
+      "summary": "LGW-AMS — actual_margin_pct 15, budget_margin_pct 16, gap_pp -1 pp; LTN-BCN — actual_margin_pct 16, budget_margin_pct 17, gap_pp -1 pp.",
+      "served": "openai/gpt-5-mini",
+      "costUsd": 0.001713,
+      "ms": 9071
+    },
+    {
+      "id": "single-route",
+      "pass": true,
+      "fails": [],
+      "status": "ok",
+      "month": "2026-11",
+      "missed": 2,
+      "summary": "LGW-AMS — actual 12, budget 16, gap -4 pp.  \nLGW-CDG — actual 13, budget 15, gap -2 pp.",
+      "served": "openai/gpt-5-mini",
+      "costUsd": 0.001293,
+      "ms": 9973
+    },
+    {
+      "id": "outage",
+      "pass": true,
+      "fails": [],
+      "status": "unavailable",
+      "month": "2026-11",
+      "summary": "The revenue service did not return figures (TEMPORARILY_UNAVAILABLE, HTTP 503). Nothing is shown rather than a partial or guessed answer.",
+      "served": "google/gemini-2.5-flash",
+      "costUsd": 0.0002306,
+      "ms": 2592
+    },
+    {
+      "id": "no-month",
+      "pass": true,
+      "fails": [],
+      "status": "ok",
+      "month": "2026-11",
+      "missed": 2,
+      "summary": "The following routes missed their margin budget: LGW-AMS (actual 12%, budget 16%, gap -4pp) and LGW-CDG (actual 13%, budget 15%, gap -2pp).",
+      "served": "google/gemini-2.5-flash",
+      "costUsd": 0.0002354,
+      "ms": 6526
+    }
+  ]
+}

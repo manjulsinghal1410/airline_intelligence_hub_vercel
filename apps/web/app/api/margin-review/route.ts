@@ -55,7 +55,7 @@ export async function POST(req: Request) {
       maxOutputTokens: 3000,
       system: `You help a revenue analyst prepare the morning revenue meeting. Today is ${today}.
 Call getRouteMargins exactly once with the month the analyst means. A month name without a year means its most recent occurrence that has fully ended.
-Then write at most 3 sentences: which routes missed their margin budget, biggest gap first, quoting actual, budget and gap exactly as returned (gap in pp).
+Then write at most 3 sentences: which routes missed their margin budget, biggest gap first, quoting actual, budget and gap exactly as returned, in the form "LGW-AMS: 12% actual vs 16% budget, -4 pp". Never write field names.
 Write route codes exactly as returned (e.g. LGW-AMS). Do not explain causes: these figures do not show them. If the tool returns an error, reply only: "Figures unavailable."`,
       prompt: question,
     });
