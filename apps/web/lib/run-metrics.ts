@@ -20,14 +20,15 @@ export type TurnMetadata = { requestedModel: string; steps: StepTrace[]; totalMs
 export function readGateway(meta: unknown): Pick<StepTrace, "provider" | "costUsd" | "attempts"> & { served?: string } {
   const g = (meta as { gateway?: Record<string, unknown> } | undefined)?.gateway;
   if (!g) return {};
-  const routing = g.routing as { finalProvider?: string; resolvedProvider?: string } | undefined;
-  const attempts = (g.modelAttempts as { canonicalSlug: string; success: boolean; providerAttempts?: { error?: string }[] }[] | undefined)?.map((a) => ({
+  const routing = g.routing as { finalProvider?: string; resolvedProvider?: string; canonicalSlug?: string; modelAttempts?: unknown } | undefined;
+  // modelAttempts sits under routing in current gateway responses; older ones had it top-level.
+  const attempts = ((g.modelAttempts ?? routing?.modelAttempts) as { canonicalSlug: string; success: boolean; providerAttempts?: { error?: string }[] }[] | undefined)?.map((a) => ({
     model: a.canonicalSlug,
     success: a.success,
-    error: a.providerAttempts?.find((p) => p.error)?.error,
+    error: a.providerAttempts?.find((p) => p.error)?.error ?? (a.success ? undefined : "unavailable on this plan"),
   }));
   const cost = Number(g.cost ?? g.marketCost);
   // The response modelId echoes the requested model; the successful gateway attempt is the one that served.
-  const served = attempts?.filter((a) => a.success).at(-1)?.model;
+  const served = attempts?.filter((a) => a.success).at(-1)?.model ?? routing?.canonicalSlug;
   return { served, provider: routing?.finalProvider ?? routing?.resolvedProvider, costUsd: Number.isFinite(cost) ? cost : undefined, attempts };
 }
